@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Настройка шрифта Inter по умолчанию */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; 
+        }
+
+        /* Кастомный цвет кнопки CTA (коричневый) - цвет #6d4c41 из запроса */
+        .btn-cta {
+            background-color: #6d4c41; 
+            transition: background-color 0.2s;
+        }
+        .btn-cta:hover {
+            background-color: #5d3f37; 
+        }
+
+        /* Активный фильтр */
+        .filter-active {
+            background-color: #F3F4F6 !important; 
+            color: #8B4543 !important; 
+            border-color: #8B4543 !important; 
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Стилизация всплывающего уведомления */
+        .toast-message {
+            position: fixed;
+            top: 80px; 
+            right: 20px;
+            z-index: 1000;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+        }
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ МОДАЛЬНЫХ ОКОН --- */
+
+        /* Корректное скрытие оверлеев при использовании класса 'invisible' в JS */
+        #cart-overlay.invisible, 
+        #checkout-overlay.invisible {
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        /* Используем 'hidden' для модального окна продукта, так как оно центрировано, 
+           и это проще всего для переключения в JS */
+        #product-overlay.hidden { 
+            display: none !important;
+        }
+
+        /* Общий стиль для плавного появления/скрытия модальных окон */
+        #checkout-overlay, 
+        #product-overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Стилизация заголовка, чтобы карточки не прыгали при загрузке текста */
+        .product-card h3 {
+            min-height: 3rem; 
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }

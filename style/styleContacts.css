@@ -1,0 +1,14 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* Светлый фон */
+        }
+        .text-accent {
+            color: #6d4c41; /* Теплый коричневый акцент для мебели */
+        }
+        .bg-accent {
+            background-color: #6d4c41;
+        }
+        .shadow-soft {
+             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }

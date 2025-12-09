@@ -1,0 +1,42 @@
+/* Определение пользовательских шрифтов */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif; /* Основной шрифт для текста */
+            background-color: #F8F8F8; /* Светло-серый фон страницы */
+        }
+
+        .font-roboto {
+            font-family: 'Roboto', sans-serif; /* Дополнительный шрифт для заголовков/акцентов */
+        }
+
+        /* Пользовательские цвета Tailwind */
+        .color-nav-inactive { color: #6B7280; } 
+        .color-logo-brown { color: #111827; } 
+        .border-active-nav { border-bottom-color: #111827; } 
+        
+        /* Цвета для карточек и кнопок */
+        .bg-add-to-cart { background-color: #a0522d; } 
+        .hover-bg-add-to-cart:hover { background-color: #A0522D; } 
+        .text-grey-dark { color: #4B4B4B; } 
+
+        /* Ярко-желтый цвет для акцентов (звездочек) */
+        .star-color {
+            color: #fcd34d; 
+        }
+
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+        #star-rating-input{
+            color: #fcd34d; 
+        }

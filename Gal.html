@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея Товаров | Уютная Мебель</title>
+    <link rel="stylesheet" href="style/styleGal.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Добавление кастомных цветов для кнопки контактов
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'contact-main': '#a0522d', 
+                        'contact-hover': '#854627',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <a href="#" class="flex items-center space-x-2 text-xl font-semibold text-gray-900">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#8B4543]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-9v10a1 1 0 001 1h3M12 21V10"/>
+                </svg>
+                <span>Уютная Мебель</span>
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-8 text-sm">
+                    <a href="main.html" class="text-gray-700 hover:text-[#8B4543]">Главная страница</a>
+                    <a href="Gal.html" class="text-[#8B4543] font-medium border-b-2 border-[#8B4543] pb-1">Товары</a>
+                    <a href="Otziv.html" class="text-gray-700 hover:text-[#8B4543]">Отзывы</a>
+                    <a href="Contacts.html" class="text-gray-700 hover:text-[#8B4543]">Контакты</a>
+                    <a href="About.html" class="text-gray-700 hover:text-[#8B4543]">О нас</a>
+                </nav>
+                
+                <button id="open-cart-btn" class="relative w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#8B4543] inline-flex items-center justify-center flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 010 4a2 2 010-4m-8 0a2 2 010 4a2 2 010-4" />
+                    </svg>
+                    <span id="cart-item-count" class="absolute top-0 right-0 hidden inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-light tracking-tight mb-2">Наши Коллекции Мебели (12 товаров)</h1>
+        <p class="text-gray-500 max-w-2xl">Откройте для себя наш ассортимент, используя удобные фильтры ниже, для поиска подходящего вам товара.</p>
+        
+        <div id="filter-bar" class="mt-8 flex flex-wrap gap-3">
+            </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="1"
+                 data-name="Угловой Диван «Гармония»"
+                 data-price="625000"
+                 data-category="Диваны/Кресла"
+                 data-image="scrin/garmony.jpg"
+                 data-description="Идеальное решение для гостиной. Глубокие сиденья и мягкие подушки гарантируют непревзойденный комфорт."
+                 data-features="Материал обивки: Велюр, Каркас: Массив сосны, Габариты (ШxГxВ): 280x180x90 см, Механизм трансформации: Дельфин"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/garmony.jpg" 
+                        alt="Угловой Диван «Гармония»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='scrin/garmony.jpg';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Диваны/Кресла</div>
+                    <h3 class="text-xl font-semibold mb-2">Угловой Диван «Гармония»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">625 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Идеальное решение для гостиной. Глубокие сиденья и мягкие подушки гарантируют непревзойденный комфорт.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="2"
+                 data-name="Кресло «Арт Деко»"
+                 data-price="229950"
+                 data-category="Диваны/Кресла"
+                 data-image="scrin/art-deko.jpg"
+                 data-description="Элегантное кресло на тонких ножках с бархатной обивкой. Акцентный элемент для любого интерьера."
+                 data-features="Материал обивки: Бархат, Каркас: Металл/Дерево, Цвет: Изумрудный, Ширина: 75 см"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/art-deko.jpg" 
+                        alt="Кресло «Арт Деко»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/BCAAA4/4E342E?text=КРЕСЛО';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Диваны/Кресла</div>
+                    <h3 class="text-xl font-semibold mb-2">Кресло «Арт Деко»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">229 950 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Элегантное кресло на тонких ножках с бархатной обивкой. Акцентный элемент для любого интерьера.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="3"
+                 data-name="Журнальный Столик «Лофт»"
+                 data-price="112500"
+                 data-category="Столы/Тумбы"
+                 data-image="scrin/table-loft.jpg"
+                 data-description="Промышленный стиль: металлическая рама и столешница из натурального массива дерева."
+                 data-features="Материал столешницы: Дуб, Материал каркаса: Черный металл, Размеры (ДхШхВ): 100x60x45 см, Вес: 15 кг"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/table-loft.jpg" 
+                        alt="Журнальный Столик «Лофт»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/A1887F/4E342E?text=СТОЛИК';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Столы/Тумбы</div>
+                    <h3 class="text-xl font-semibold mb-2">Журнальный Столик «Лофт»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">112 500 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Промышленный стиль: металлическая рама и столешница из натурального массива дерева.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="4"
+                 data-name="Тумба под ТВ «Минимализм»"
+                 data-price="170000"
+                 data-category="Столы/Тумбы"
+                 data-image="scrin/tumba-TV.jpg"
+                 data-description="Лаконичный дизайн с глянцевой поверхностью и скрытыми отсеками. Максимум функциональности."
+                 data-features="Материал: МДФ, Покрытие: Глянец белый, Длина: 200 см, Наличие: Выдвижные ящики (2 шт)"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/tumba-TV.jpg" 
+                        alt="Тумба под ТВ «Минимализм»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/8D6E63/4E342E?text=ТУМБА';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Столы/Тумбы</div>
+                    <h3 class="text-xl font-semibold mb-2">Тумба под ТВ «Минимализм»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">170 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Лаконичный дизайн с глянцевой поверхностью и скрытыми отсеками. Максимум функциональности.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="5"
+                 data-name="Модульный Стеллаж"
+                 data-price="293500"
+                 data-category="Хранение"
+                 data-image="scrin/stelaz.jpg"
+                 data-description="Гибкая система хранения, которую можно адаптировать под любое пространство. Идеально для книг и декора."
+                 data-features="Материал: ЛДСП/Металл, Кол-во секций: 5, Высота: 180 см, Глубина: 35 см"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/stelaz.jpg" 
+                        alt="Модульный Стеллаж" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/795548/4E342E?text=СТЕЛЛАЖ';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Хранение</div>
+                    <h3 class="text-xl font-semibold mb-2">Модульный Стеллаж</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">293 500 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Гибкая система хранения, которую можно адаптировать под любое пространство. Идеально для книг и декора.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="6"
+                 data-name="Обеденный Стол «Сканди»"
+                 data-price="280000"
+                 data-category="Столы/Тумбы"
+                 data-image="scrin/tables.jpg"
+                 data-description="Большой и светлый стол для всей семьи. Натуральный дуб, простые и элегантные линии."
+                 data-features="Материал: Массив Дуба, Форма: Прямоугольная, Размеры (ДхШ): 160x90 см, Вместимость: 6-8 человек"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/tables.jpg" 
+                        alt="Обеденный Стол «Сканди»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/FFCC80/4E342E?text=ОБЕДЕННЫЙ+СТОЛ';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Столы/Тумбы</div>
+                    <h3 class="text-xl font-semibold mb-2">Обеденный Стол «Сканди»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">280 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Большой и светлый стол для всей семьи. Натуральный дуб, простые и элегантные линии.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="7"
+                 data-name="Комод «Классик»"
+                 data-price="195000"
+                 data-category="Хранение"
+                 data-image="scrin/komod-classic.jpg"
+                 data-description="Вместительный комод с пятью ящиками. Выполнен в традиционном стиле из матового дерева."
+                 data-features="Материал: Матовое ЛДСП, Ящики: 5 шт, Направляющие: Телескопические, Высота: 100 см"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/komod-classic.jpg" 
+                        alt="Комод для Спальни «Классик»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/A0A0A0/4E342E?text=КОМОД';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Хранение</div>
+                    <h3 class="text-xl font-semibold mb-2">Комод «Классик»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">195 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Вместительный комод с пятью ящиками. Выполнен в традиционном стиле из матового дерева.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="8"
+                 data-name="Диван-кровать «Флоренция»"
+                 data-price="450000"
+                 data-category="Диваны/Кресла"
+                 data-image="scrin/sofa-bad.jpg"
+                 data-description="Легко трансформируется в полноценное двуспальное место. Идеально для небольших квартир."
+                 data-features="Спальное место: 140x190 см, Механизм: Еврокнижка, Обивка: Рогожка, Наличие: Бельевой ящик"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/sofa-bad.jpg" 
+                        alt="Диван-кровать «Флоренция»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/5C6BC0/FFFFFF?text=ДИВАН-КРОВАТЬ';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Диваны/Кресла</div>
+                    <h3 class="text-xl font-semibold mb-2">Диван-кровать «Флоренция»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">450 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Легко трансформируется в полноценное двуспальное место. Идеально для небольших квартир.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="9"
+                 data-name="Подвесная Тумба «Глянцевая»"
+                 data-price="98000"
+                 data-category="Столы/Тумбы"
+                 data-image="scrin/podves-tumba.jpg"
+                 data-description="Создает ощущение простора, идеальна для прихожей или ванной комнаты. Глянцевое покрытие."
+                 data-features="Материал: МДФ, Покрытие: Глянец, Тип монтажа: Подвесной, Отделения: Скрытые (3 шт.)"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/podves-tumba.jpg" 
+                        alt="Подвесная Тумба «Глянцевая»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/607D8B/FFFFFF?text=ПОДВЕСНАЯ+ТУМБА';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Столы/Тумбы</div>
+                    <h3 class="text-xl font-semibold mb-2">Подвесная Тумба</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">98 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Создает ощущение простора, идеальна для прихожей или ванной комнаты. Глянцевое покрытие.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="10"
+                 data-name="Зеркальный Шкаф «Гардероб»"
+                 data-price="350000"
+                 data-category="Хранение"
+                 data-image="scrin/mirrow-shkav.jpg"
+                 data-description="Раздвижные двери, полностью покрытые зеркалами. Визуально расширяет пространство."
+                 data-features="Двери: Купе (2 шт.), Материал: ЛДСП, Внутреннее наполнение: Штанга, полки, Размеры (ШxГxВ): 180x60x220 см"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/mirrow-shkav.jpg" 
+                        alt="Зеркальный Шкаф «Гардероб»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/4CAF50/FFFFFF?text=ЗЕРКАЛЬНЫЙ+ШКАФ';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Хранение</div>
+                    <h3 class="text-xl font-semibold mb-2">Зеркальный Шкаф</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">350 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Раздвижные двери, полностью покрытые зеркалами. Визуально расширяет пространство.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="11"
+                 data-name="Офисное Кресло «Эрго»"
+                 data-price="85000"
+                 data-category="Диваны/Кресла"
+                 data-image="scrin/ergo-arm-chair.jpg"
+                 data-description="Сетчатая спинка для вентиляции, регулировка поясничного упора. Максимальный комфорт для работы."
+                 data-features="Материал: Сетчатая ткань/Пластик, Регулировки: Высота, угол наклона, Нагрузка: до 120 кг, Цвет: Черный"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/ergo-arm-chair.jpg" 
+                        alt="Офисное Кресло «Эрго»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/7CB342/FFFFFF?text=ОФИСНОЕ+КРЕСЛО';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Диваны/Кресла</div>
+                    <h3 class="text-xl font-semibold mb-2">Офисное Кресло «Эрго»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">85 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Сетчатая спинка для вентиляции, регулировка поясничного упора. Максимальный комфорт для работы.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col"
+                 data-id="12"
+                 data-name="Набор Полок «Куб»"
+                 data-price="45000"
+                 data-category="Хранение"
+                 data-image="scrin/box-polka.jpg"
+                 data-description="Квадратные настенные полки для минималистичного декора и хранения небольших предметов."
+                 data-features="Материал: ЛДСП, Количество в наборе: 3 шт., Размеры (каждой): 30x30 см, Глубина: 20 см"> 
+                
+                <div class="relative h-48 overflow-hidden">
+                    <img 
+                        src="scrin/box-polka.jpg" 
+                        alt="Набор Полок «Куб»" 
+                        class="w-full h-full object-cover transition-transform duration-300 transform hover:scale-105" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x400/9C27B0/FFFFFF?text=ПОЛКИ+КУБ';"
+                    >
+                </div>
+                
+                <div class="p-6 flex flex-col h-full">
+                    <div class="text-xs font-semibold uppercase text-gray-500 mb-2">Хранение</div>
+                    <h3 class="text-xl font-semibold mb-2">Набор Полок «Куб»</h3>
+                    <p class="text-lg font-bold text-[#8B4543] mb-4">45 000 тг.</p>
+                    <div class="flex-grow min-h-[50px] mb-6"> 
+                        <p class="text-gray-600 text-sm line-clamp-3">Квадратные настенные полки для минималистичного декора и хранения небольших предметов.</p>
+                    </div>
+                    <div class="flex space-x-3 mt-auto">
+                        <button class="add-to-cart-btn w-3/5 py-3 rounded-lg text-white font-medium btn-cta shadow-md transition-colors">
+                            В корзину
+                        </button>
+                        <button class="details-btn w-2/5 py-3 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+    </main>
+    
+    <div id="toast-message" class="toast-message"></div>
+    
+    <div id="cart-overlay" class="fixed inset-0 bg-gray-600 bg-opacity-50 invisible transition-opacity duration-300 z-40">
+        <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col h-full">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Ваша Корзина</h2>
+                    <button id="close-cart-btn" class="text-gray-400 hover:text-gray-600 p-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                
+                <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+                    <ul id="cart-list" class="divide-y divide-gray-200">
+                        </ul>
+                    <p id="cart-empty-message" class="text-center text-gray-500 py-12 hidden">Корзина пуста. Начните покупки!</p>
+                </div>
+                
+                <div class="border-t p-4 sm:p-6">
+                    <div class="flex justify-between text-base font-medium text-gray-900 mb-4">
+                        <p>Итого:</p>
+                        <p id="cart-total-price">0 тг.</p>
+                    </div>
+                    <button id="checkout-btn" disabled class="w-full btn-cta text-white py-3 rounded-lg shadow-md font-medium text-lg disabled:bg-gray-400 transition-colors">
+                        Оформить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="checkout-overlay" class="fixed inset-0 bg-gray-600 bg-opacity-75 invisible transition-opacity duration-300 z-50">
+        <div id="checkout-modal" class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-6 max-w-2xl w-full shadow-2xl relative transition-all duration-300 ease-out">
+                
+                <button type="button" id="close-checkout-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2">
+                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+
+                <h2 class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2">Оформление Заказа</h2>
+                
+                <form id="checkout-form" class="space-y-4">
+                    <div>
+                        <label for="checkout-name" class="block text-sm font-medium text-gray-700">Ваше имя*</label>
+                        <input type="text" name="name" id="checkout-name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#8B4543] focus:border-[#8B4543] transition-colors" placeholder="Иван Иванов">
+                    </div>
+                    <div>
+                        <label for="checkout-phone" class="block text-sm font-medium text-gray-700">Телефон*</label>
+                        <input type="tel" name="phone" id="checkout-phone" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#8B4543] focus:border-[#8B4543] transition-colors" placeholder="+7 777 777 77 77">
+                    </div>
+                    <div>
+                        <label for="checkout-email" class="block text-sm font-medium text-gray-700">Email (необязательно)</label>
+                        <input type="email" name="email" id="checkout-email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#8B4543] focus:border-[#8B4543] transition-colors" placeholder="pochta@example.com">
+                    </div>
+                    <div>
+                        <label for="checkout-address" class="block text-sm font-medium text-gray-700">Адрес доставки*</label>
+                        <textarea name="address" id="checkout-address" rows="3" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-[#8B4543] focus:border-[#8B4543] transition-colors" placeholder="Город, улица, дом, квартира"></textarea>
+                    </div>
+
+                    <div class="pt-4 border-t mt-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xl font-semibold text-gray-800">Общая стоимость:</span>
+                            <span id="checkout-total-display" class="text-2xl font-bold text-[#8B4543]">0 тг.</span> 
+                        </div>
+                        <button type="submit" class="w-full btn-cta text-white py-3 rounded-lg shadow-lg font-medium text-lg hover:bg-[#5d3f37] transition-colors">
+                            Подтвердить Заказ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="product-overlay" class="fixed inset-0 bg-gray-600 bg-opacity-75 transition-opacity duration-300 hidden z-50"> 
+        <div id="product-modal-container" class="modal-overlay flex items-center justify-center p-4 min-h-screen">
+            <div id="product-modal-content" class="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+                
+                <button type="button" id="close-product-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+                
+                <img id="modal-product-image" src="" alt="" class="w-full h-72 object-cover rounded-t-lg">
+
+                <div class="p-6">
+                    <h2 id="modal-product-title" class="text-3xl font-bold mb-3"></h2>
+                    <p id="modal-product-price" class="text-2xl font-semibold text-[#8B4543] mb-4"></p>
+                    <p id="modal-product-description" class="text-gray-600 mb-6"></p>
+                    
+                    <h3 class="text-lg font-semibold mb-3">Характеристики</h3>
+                    <ul id="modal-product-features" class="space-y-1 mb-6">
+                        </ul>
+                    
+                    <a id="modal-add-to-cart-btn" href="https://t.me/yermolayev_iv" data-id="" class="w-full btn-cta text-white py-3 rounded-lg shadow-md font-medium text-lg hover:bg-[#5d3f37] transition-colors">
+                        ㅤㅤУзнать наличиеㅤㅤ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="https://t.me/yermolayev_iv" 
+       target="_blank" rel="noopener noreferrer"
+       class="contact-button 
+              fixed bottom-6 right-6 z-50 
+              w-16 h-16 md:w-16 md:h-16 
+              bg-contact-main text-white 
+              rounded-full shadow-2xl 
+              flex items-center justify-center 
+              text-3xl contact-icon 
+              hover:bg-contact-hover 
+              transition duration-300 
+              transform hover:scale-110 
+              focus:outline-none focus:ring-4 focus:ring-contact-main focus:ring-opacity-75"
+       aria-label="Связаться с нами через Telegram">
+        🔔
+    </a>
+
+    <footer class="bg-[#4F4343] text-white py-12 mt-16 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <p class="text-3xl font-semibold mb-3">
+                Уютная Мебель
+            </p>
+            
+            <p class="text-sm text-gray-300">
+                © 2025 Уютная Мебель. Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+   <script src="script/jsGal.js" defer></script>
+
+</body>
+</html>

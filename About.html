@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — Уютная Мебель</title>
+    <link rel="stylesheet" href="style/styleAbout.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center text-2xl font-bold text-gray-800 hover:opacity-75 transition duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#8B4543]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-9v10a1 1 0 001 1h3M12 21V10"/>
+                </svg>
+                <span>Уютная Мебель</span>
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="main.html" class="text-gray-600 hover:text-accent transition duration-150">Главная страница</a>
+                <a href="Gal.html" class="text-gray-600 hover:text-accent transition duration-150">Товары</a>
+                <a href="Otziv.html" class="text-gray-600 hover:text-accent transition duration-150">Отзывы</a>
+                <a href="Contacts.html" class="text-gray-600 hover:text-accent transition duration-150">Контакты</a>
+                <a href="About.html" class="text-accent font-semibold border-b-2 border-accent">О нас</a>
+            </nav>
+            <button class="md:hidden text-gray-600 hover:text-accent">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="bg-secondary py-16 sm:py-24 text-center">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-5xl sm:text-6xl font-extrabold text-primary mb-4">
+                    О нас
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-700 font-light">
+                    Создаем пространство, в котором хочется жить
+                </p>
+            </div>
+        </section>
+
+        <section class="py-16 sm:py-24 max-w-6xl mx-auto px-4 lg:flex lg:items-center lg:space-x-12">
+            <div class="lg:w-1/2 mb-8 lg:mb-0">
+                <div class="h-80 w-full bg-gray-300 rounded-xl shadow-2xl overflow-hidden relative">
+                    <img src="scrin/master-fam.jpg" alt="Изображение интерьера мастерской мебели" class="object-cover w-full h-full opacity-80" onerror="this.onerror=null; this.src='https://placehold.co/1200x800/594a4a/ffffff?text=Мастерская+%26+Семья'">
+                    <div class="absolute inset-0 bg-primary opacity-20"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-white text-3xl font-bold">
+                         
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2">
+                <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-6 border-b-2 border-primary/50 pb-2">
+                    Наша история
+                </h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    Мы — <strong class="text-gray-800">Уютная Мебель</strong>, семейный бизнес, основанный в <strong class="font-semibold">2005 году</strong> с одной простой мечтой: принести красоту, комфорт и долговечность в каждый дом. Начиная с небольшой мастерской, где все делалось вручную, мы выросли до ведущего производителя, но не изменили нашим главным принципам: каждый предмет мебели должен быть произведением искусства.
+                </p>
+                <p class="text-lg text-gray-600 leading-relaxed italic">
+                    «Наша миссия — не просто продавать мебель, а помогать вам создавать дом, который отражает вашу уникальность и будет радовать вас десятилетиями».
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-white py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary mb-12">
+                    Наши ключевые ценности
+                </h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                     
+                    <div class="bg-secondary p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Мастерство и Ручная работа</h3>
+                        <p class="text-gray-600">
+                            Каждый предмет создается с вниманием к деталям. Мы сочетаем традиционные методы столярного дела с современными технологиями.
+                        </p>
+                    </div>
+
+                    <div class="bg-secondary p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Долговечное Качество</h3>
+                        <p class="text-gray-600">
+                            Мы используем только натуральные, сертифицированные материалы и фурнитуру, гарантируя, что наша мебель прослужит десятилетия.
+                        </p>
+                    </div>
+
+                    <div class="bg-secondary p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 10a2 2 0 00-2-2h-3V3h-2v5H8a2 2 0 00-2 2v10h12V10zM12 21v-3"/>
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Ответственное производство</h3>
+                        <p class="text-gray-600">
+                            Забота о планете — это наш приоритет. Мы используем экологически чистые покрытия и ответственно управляем отходами.
+                        </p>
+                    </div>
+
+                    <div class="bg-secondary p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.74"/>
+                        </svg>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Индивидуальный Подход</h3>
+                        <p class="text-gray-600">
+                            Мы работаем с вами, чтобы воплотить ваши идеи в жизнь. От консультации до доставки — безупречный сервис гарантирован.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-primary text-white">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+                    Наше видение
+                </h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Мы верим, что мебель должна быть не просто функциональной, но и вдохновляющей. Мы создаем наследие, которое вы будете передавать из поколения в поколение.
+                </p>
+                <a href="Gal.html" class="inline-block bg-white text-primary font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+                    Смотреть товары
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="https://t.me/yermolayev_iv" 
+        target="_blank" rel="noopener noreferrer"
+        class="contact-button 
+             fixed bottom-6 right-6 z-50 
+             w-16 h-16 md:w-16 md:h-16 
+             bg-contact-main text-white 
+             rounded-full shadow-2xl 
+             flex items-center justify-center 
+             text-3xl contact-icon 
+             hover:bg-contact-hover 
+             transition duration-300 
+             transform hover:scale-110 
+             focus:outline-none focus:ring-4 focus:ring-contact-main focus:ring-opacity-75"
+        aria-label="Связаться с нами через Telegram">
+        🔔
+    </a>
+    <footer class="bg-dark-footer text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4 text-xl font-bold text-secondary">Уютная Мебель</p>
+            <p class="text-sm text-gray-400">&copy; 2025 Уютная Мебель. Все права защищены.</p>
+            <div class="mt-4 space-x-4 text-sm">
+            </div>
+        </div>
+    </footer>
+    <script src="script/jsAbout.js" defer></script>
+</body>
+</html>
